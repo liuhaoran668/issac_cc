@@ -1,0 +1,147 @@
+# 机器人配置文件
+# 用于配置主动臂和被动臂的参数
+
+robots:
+  leader:
+    # 主动臂URDF路径（相对于项目根目录）
+    urdf_path: "robots/leader_arm.urdf"
+
+    # 在场景中的生成位置 [x, y, z]
+    spawn_position: [0.0, -0.6, 0.0]
+
+    # 末端执行器链接名称（留空则自动检测）
+    end_effector_link: ""
+
+    # 基座链接名称（留空则自动检测）
+    base_link: ""
+
+  follower:
+    # 被动臂URDF路径
+    urdf_path: "robots/follower_arm.urdf"
+
+    # 在场景中的生成位置 [x, y, z]
+    spawn_position: [0.0, 0.6, 0.0]
+
+    # 末端执行器链接名称（留空则自动检测）
+    end_effector_link: ""
+
+    # 基座链接名称（留空则自动检测）
+    base_link: ""
+
+# 遥操作参数
+teleoperation:
+  # 尺寸缩放比例（被动臂/主动臂）
+  # 例如：1.5 表示主动臂移动10cm，被动臂移动15cm
+  scale_ratio: 1.5
+
+  # 最大线速度限制 (m/s)
+  max_linear_velocity: 0.5
+
+  # 最大角速度限制 (rad/s)
+  max_angular_velocity: 1.0
+
+  # 速度平滑系数 (0-1，越大越平滑但响应越慢)
+  smoothing_factor: 0.8
+
+  # 工作空间配置
+  workspace:
+    # 是否自动计算工作空间边界
+    auto_compute: true
+
+    # 手动指定工作空间边界（仅当auto_compute=false时生效）
+    # 格式: [min, max]
+    manual_bounds:
+      x: [-0.5, 0.5]
+      y: [-0.5, 0.5]
+      z: [0.0, 1.0]
+
+    # 工作空间采样点数（用于自动计算）
+    sample_count: 10000
+
+    # 边界处的减速距离 (m)
+    boundary_margin: 0.05
+
+# 性能要求和监控
+performance:
+  # 目标延迟阈值 (ms)
+  target_latency_ms: 50
+
+  # 目标位置误差 (mm)
+  target_position_error_mm: 2.0
+
+  # 目标姿态误差 (度)
+  target_orientation_error_deg: 1.0
+
+  # 控制循环频率 (Hz)
+  control_frequency: 60
+
+  # GUI更新频率 (Hz)
+  gui_update_frequency: 30
+
+  # 是否启用性能日志记录
+  enable_logging: true
+
+  # 日志保存路径
+  log_path: "logs/performance.csv"
+
+# 安全监控
+safety:
+  # 是否启用关节限位检查
+  enable_joint_limits: true
+
+  # 关节限位安全余量 (rad)
+  joint_limit_margin: 0.05
+
+  # 是否启用工作空间边界检查
+  enable_workspace_limits: true
+
+  # 是否启用速度限制检查
+  enable_velocity_limits: true
+
+  # 是否启用碰撞检测（性能开销大）
+  enable_collision_detection: false
+
+# Lula IK求解器配置
+lula:
+  # Lula配置文件路径（如果已有）
+  config_path: ""
+
+  # IK求解参数
+  max_iterations: 150
+  convergence_threshold: 0.0001
+
+  # 是否启用warm start优化
+  enable_warm_start: true
+
+  # 小幅运动跳过IK的阈值 (m)
+  skip_ik_threshold: 0.001
+
+# GUI配置
+gui:
+  # 窗口大小 [width, height]
+  window_size: [400, 800]
+
+  # 笛卡尔滑动条范围（自动从工作空间计算，或手动指定）
+  slider_ranges:
+    position_step: 0.001  # 1mm
+    orientation_step: 0.1  # 0.1度
+
+  # 速度倍率调节范围
+  velocity_scale_range: [0.1, 2.0]
+
+  # 是否启用3D Gizmo
+  enable_gizmo: true
+
+# 调试选项
+debug:
+  # 是否打印详细日志
+  verbose: false
+
+  # 是否显示坐标系
+  show_frames: true
+
+  # 是否显示工作空间边界
+  show_workspace_bounds: true
+
+  # 是否启用性能分析
+  enable_profiling: false
